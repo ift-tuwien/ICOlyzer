@@ -13,15 +13,23 @@ from pathlib import Path
 from sys import stderr
 
 from numpy import log10, power
-from matplotlib.collections import LineCollection
-from matplotlib.backends.backend_pdf import PdfPages
-from matplotlib.pyplot import show, subplots
-from matplotlib.ticker import FuncFormatter
 from pandas import read_hdf
 from tables import open_file
 
 from icolyzer.cli import file_exists
 from icolyzer.iftlibrary import IFTLibrary, IFTLibraryException
+
+try:
+    from matplotlib.collections import LineCollection
+    from matplotlib.backends.backend_pdf import PdfPages
+    from matplotlib.pyplot import show, subplots
+    from matplotlib.ticker import FuncFormatter
+except ModuleNotFoundError as error:
+    raise ModuleNotFoundError(
+        "ICOplotter requires Matplotlib. Install it with: "
+        "pip install 'icolyzer[plot]'",
+        name=error.name,
+    ) from error
 
 
 def get_arguments() -> Namespace:
